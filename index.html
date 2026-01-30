@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amigo el Dragón 🐉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7B4CDB;
+            --primary-dark: #5A35A8;
+            --secondary: #FF6B9D;
+            --accent: #FFD93D;
+            --green: #6BCB77;
+            --orange: #FF8C42;
+            --background: #FFF8E7;
+            --text: #4A3728;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1) { top: 10%; left: 10%; width: 100px; height: 40px; animation-delay: 0s; }
+        .cloud:nth-child(2) { top: 20%; left: 60%; width: 80px; height: 30px; animation-delay: 5s; }
+        .cloud:nth-child(3) { top: 50%; left: 80%; width: 120px; height: 50px; animation-delay: 10s; }
+        .cloud:nth-child(4) { top: 70%; left: 20%; width: 90px; height: 35px; animation-delay: 15s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(30px) translateY(-20px); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(123, 76, 219, 0.3);
+        }
+
+        .header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .welcome-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .welcome-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-screen p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-group label .emoji {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-family: inherit;
+            border: 3px solid #E8E0D5;
+            border-radius: 15px;
+            background: #FDFBF7;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Color options */
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 4px solid white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: var(--text);
+            transform: scale(1.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+
+        .color-option.red { background: #FF6B6B; }
+        .color-option.orange { background: #FF9F43; }
+        .color-option.yellow { background: #FECA57; }
+        .color-option.green { background: #5CD85A; }
+        .color-option.blue { background: #54A0FF; }
+        .color-option.purple { background: #A55EEA; }
+        .color-option.pink { background: #FF9FF3; }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 1.25rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--orange) 100%);
+            color: var(--text);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 140, 66, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Story Screen */
+        .story-screen {
+            display: none;
+        }
+
+        .chapter-image {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .chapter-title {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .chapter-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .chapter-content p {
+            margin-bottom: 0.8rem;
+        }
+
+        .chapter-content .big-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .chapter-content .sound {
+            font-family: 'Fredoka One', cursive;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .chapter-content .song {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            font-style: italic;
+            margin: 1rem 0;
+        }
+
+        /* Decision buttons */
+        .decision-box {
+            margin-top: 2rem;
+        }
+
+        .decision-box h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .decision-btn {
+            display: block;
+            width: 100%;
+            padding: 1.25rem;
+            margin: 1rem 0;
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            background: var(--card-bg);
+            border: 4px solid var(--green);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .decision-btn:nth-child(odd) {
+            border-color: var(--primary);
+        }
+
+        .decision-btn:nth-child(even) {
+            border-color: var(--secondary);
+        }
+
+        .decision-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .decision-btn .option-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Final screen */
+        .final-celebration {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFECB3 100%);
+            border-radius: 20px;
+            margin: 1rem 0;
+        }
+
+        .final-celebration h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .trophy {
+            font-size: 4rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 1rem;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #E0E0E0;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: var(--green);
+        }
+
+        .menu-btn {
+            position: absolute;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Hidden */
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .header h1 { font-size: 1.5rem; }
+            .chapter-content { font-size: 1.1rem; padding: 1rem; }
+            .welcome-screen h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
+
+    <header class="header">
+        <h1>🐉 Mi Amigo el Dragón</h1>
+        <div class="subtitle">Una aventura mágica</div>
+    </header>
+
+    <main class="container">
+        <!-- WELCOME SCREEN -->
+        <section id="welcome-screen" class="welcome-screen">
+            <img src="images/cover.png" class="welcome-image" alt="Mi Amigo el Dragón">
+            <h2>¡Hola, pequeño aventurero!</h2>
+            <p>¿Cómo te llamás?</p>
+
+            <form id="personalization-form">
+                <div class="form-group">
+                    <label><span class="emoji">👶</span> Tu nombre:</label>
+                    <input type="text" id="input-nombre" required placeholder="Escribí tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label><span class="emoji">🎨</span> ¿De qué color querés que sea tu dragón?</label>
+                    <div class="color-options">
+                        <div class="color-option red" data-color="rojo" title="Rojo"></div>
+                        <div class="color-option orange" data-color="naranja" title="Naranja"></div>
+                        <div class="color-option yellow" data-color="amarillo" title="Amarillo"></div>
+                        <div class="color-option green" data-color="verde" title="Verde"></div>
+                        <div class="color-option blue" data-color="azul" title="Azul"></div>
+                        <div class="color-option purple" data-color="violeta" title="Violeta"></div>
+                        <div class="color-option pink" data-color="rosa" title="Rosa"></div>
+                    </div>
+                    <input type="hidden" id="input-color" value="">
+                </div>
+
+                <button type="submit" class="btn">🚀 ¡Empezar!</button>
+            </form>
+        </section>
+
+        <!-- STORY SCREEN -->
+        <section id="story-screen" class="story-screen">
+            <img id="chapter-image" class="chapter-image" src="" alt="">
+            <h2 id="chapter-title" class="chapter-title"></h2>
+            <div id="chapter-content" class="chapter-content"></div>
+            <div id="chapter-decisions" class="decision-box hidden"></div>
+        </section>
+    </main>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-bar" class="progress-bar hidden">
+        <div class="progress-dot" data-chapter="1"></div>
+        <div class="progress-dot" data-chapter="2"></div>
+        <div class="progress-dot" data-chapter="3"></div>
+        <div class="progress-dot" data-chapter="4"></div>
+        <div class="progress-dot" data-chapter="5"></div>
+        <div class="progress-dot" data-chapter="6"></div>
+        <button class="menu-btn" id="restart-btn">🔄</button>
+    </div>
+
+    <script>
+    // ========================================
+    // STORY DATA
+    // ========================================
+    const chapters = {
+        "01": {
+            title: "El Huevo Misterioso",
+            image: "images/ch01.png",
+            content: `
+                <p>Un día soleado, {NOMBRE} salió a jugar al jardín.</p>
+                <p>¡Y encontró algo muy especial!</p>
+                <p class="big-text">¡Era un huevo grande, grande, GRANDE!</p>
+                <p>El huevo era de color {COLOR}. ¡Qué bonito!</p>
+                <p>—¡Mami, mami! —gritó {NOMBRE}—. ¡Encontré un huevo!</p>
+                <p>El huevo se movió un poquito.</p>
+                <p class="sound">¡Plop, plop, plop!</p>
+                <p>Algo quería salir de adentro.</p>
+                <p>{NOMBRE} tocó el huevo con cuidado. Estaba tibiecito.</p>
+                <p class="big-text">¿Qué habrá adentro?</p>
+            `,
+            decisions: [
+                { emoji: "🤗", text: "Lo abrazamos para darle calor", next: "02A" },
+                { emoji: "🎵", text: "Le cantamos una canción", next: "02B" }
+            ],
+            progress: 1
+        },
+        "02A": {
+            title: "Nace el Dragón",
+            image: "images/ch02.png",
+            content: `
+                <p>{NOMBRE} abrazó el huevo con mucho cariño.</p>
+                <p>Le dio calorcito con sus bracitos.</p>
+                <p>El huevo se movió más y más.</p>
+                <p class="sound">¡CRAC! ¡CRAC, CRAC!</p>
+                <p class="big-text">¡El huevo se abrió!</p>
+                <p>¡Y salió un dragón bebé!</p>
+                <p>Era pequeñito y muy tierno.</p>
+                <p>Tenía escamas de color {COLOR}.</p>
+                <p>Tenía alitas chiquitas.</p>
+                <p>Tenía ojitos brillantes.</p>
+                <p>El dragón miró a {NOMBRE}. Y le dio un besito en la nariz.</p>
+                <p class="sound">¡Muac!</p>
+                <p>—¡Hola, dragoncito! —dijo {NOMBRE}—. ¡Sos muy lindo!</p>
+            `,
+            decisions: [
+                { emoji: "✨", text: "Lo llamamos Chispita", next: "03" },
+                { emoji: "🔥", text: "Lo llamamos Llamarada", next: "03" }
+            ],
+            progress: 2
+        },
+        "02B": {
+            title: "La Canción Mágica",
+            image: "images/ch02.png",
+            content: `
+                <p>{NOMBRE} decidió cantarle al huevo.</p>
+                <div class="song">
+                    🎵 "Sal, sal, huevito,<br>
+                    sal con tu amiguito,<br>
+                    te voy a cuidar,<br>
+                    te voy a amar" 🎵
+                </div>
+                <p>¡El huevo brilló con muchos colores!</p>
+                <p class="big-text">¡Era mágico!</p>
+                <p class="sound">¡CRAC!</p>
+                <p>¡Y salió un dragón bebé bailando!</p>
+                <p>Era pequeñito y muy tierno.</p>
+                <p>Tenía escamas de color {COLOR}.</p>
+                <p>¡Le gustaba mucho la música!</p>
+                <p>—¡Hola, dragoncito bailarín! —dijo {NOMBRE}.</p>
+                <p>El dragón le dio un abrazo.</p>
+                <p>{NOMBRE} decidió llamarlo <strong>Chispita</strong>.</p>
+            `,
+            decisions: [
+                { emoji: "🐉", text: "¡Vamos a jugar con Chispita!", next: "03" }
+            ],
+            progress: 2
+        },
+        "03": {
+            title: "Primeros Vuelos",
+            image: "images/ch03.png",
+            content: `
+                <p>Chispita creció un poquito cada día.</p>
+                <p>Sus alitas se hicieron más grandes.</p>
+                <p>Un día, Chispita movió las alas.</p>
+                <p class="sound">¡Flap, flap, flap!</p>
+                <p>—¿Querés volar? —preguntó {NOMBRE}.</p>
+                <p>Chispita asintió con la cabecita. ¡Sí, sí, sí!</p>
+                <p class="sound">¡Fiuuuu!</p>
+                <p>—¡Subite a mi espalda! —dijo Chispita.</p>
+                <p>¿Chispita podía hablar? ¡Sí! Los dragones mágicos pueden hablar.</p>
+                <p>{NOMBRE} se subió con cuidado.</p>
+                <p class="big-text">¡Y volaron juntos por el cielo!</p>
+                <p>Era hermoso. El viento era suave. El sol brillaba.</p>
+            `,
+            decisions: [
+                { emoji: "☁️", text: "¡Vamos a las nubes!", next: "04A" },
+                { emoji: "🌈", text: "¡Vamos al arcoíris!", next: "04B" }
+            ],
+            progress: 3
+        },
+        "04A": {
+            title: "Sobre las Nubes",
+            image: "images/ch04.png",
+            content: `
+                <p>{NOMBRE} y Chispita volaron hacia las nubes.</p>
+                <p>¡Las nubes eran suaves como algodón!</p>
+                <p>Se sentaron en una nube blandita.</p>
+                <p>—¡Qué divertido! —dijo {NOMBRE}.</p>
+                <p>Chispita saltó de nube en nube.</p>
+                <p class="sound">¡Boing, boing, boing!</p>
+                <p>De pronto, escucharon un sonido.</p>
+                <p class="sound">—¡Pío, pío, pío!</p>
+                <p>Era un pajarito pequeño. Estaba solito en una nube.</p>
+                <p>El pajarito estaba triste. Tenía lágrimas en sus ojitos.</p>
+                <p>—¿Qué te pasa, pajarito? —preguntó {NOMBRE}.</p>
+                <p>—Me perdí —dijo el pajarito—. No encuentro mi casa.</p>
+                <p class="big-text">¡Tenían que ayudarlo!</p>
+            `,
+            decisions: [
+                { emoji: "💕", text: "¡Vamos a ayudar al pajarito!", next: "05" }
+            ],
+            progress: 4
+        },
+        "04B": {
+            title: "Los Colores del Arcoíris",
+            image: "images/ch04.png",
+            content: `
+                <p>{NOMBRE} y Chispita volaron hacia el arcoíris.</p>
+                <p class="big-text">¡Era enorme y brillante!</p>
+                <p>Tenía muchos colores lindos.</p>
+                <p>Rojo, naranja, amarillo... Verde, azul, violeta...</p>
+                <p>—¡Mirá, Chispita! —dijo {NOMBRE}—. ¡Podemos caminar sobre el arcoíris!</p>
+                <p>Caminaron por el color rojo. ¡Era tibiecito!</p>
+                <p>Caminaron por el amarillo. ¡Era brillante!</p>
+                <p>Caminaron por el azul. ¡Era fresquito!</p>
+                <p>De pronto, escucharon un sonido.</p>
+                <p class="sound">—¡Pío, pío, pío!</p>
+                <p>Era un pajarito pequeño. Estaba sentado en el color verde.</p>
+                <p>El pajarito estaba llorando.</p>
+                <p>—Me perdí —dijo el pajarito—. No sé dónde está mi casa.</p>
+                <p class="big-text">¡Tenían que ayudarlo!</p>
+            `,
+            decisions: [
+                { emoji: "💕", text: "¡Vamos a ayudar al pajarito!", next: "05" }
+            ],
+            progress: 4
+        },
+        "05": {
+            title: "Ayudando a un Amigo",
+            image: "images/ch05.png",
+            content: `
+                <p>El pajarito se llamaba Pipo.</p>
+                <p>Pipo era muy chiquito. Había volado muy lejos de su casa.</p>
+                <p>—No te preocupes, Pipo —dijo {NOMBRE}—. ¡Te vamos a ayudar!</p>
+                <p>—¿De verdad? —preguntó Pipo.</p>
+                <p>—¡Sí! —dijo Chispita—. ¡Los amigos se ayudan!</p>
+                <p>Pipo sonrió un poquito. Ya no estaba tan triste.</p>
+                <p>—¿Cómo es tu casa? —preguntó {NOMBRE}.</p>
+                <p>—Hay un árbol grande —dijo Pipo—. Con muchas hojas verdes. Y un nido con mis hermanitos.</p>
+                <p class="big-text">—¡Vamos a buscarlo juntos!</p>
+            `,
+            decisions: [
+                { emoji: "🏠", text: "¡Busquemos la casa de Pipo!", next: "FINAL" },
+                { emoji: "🤝", text: "¡Todos juntos lo encontraremos!", next: "FINAL" }
+            ],
+            progress: 5
+        },
+        "FINAL": {
+            title: "Amigos para Siempre",
+            image: "images/final.png",
+            content: `
+                <p>{NOMBRE}, Chispita y Pipo volaron juntos.</p>
+                <p>Buscaron por todos lados.</p>
+                <p class="big-text">¡Hasta que encontraron el árbol grande!</p>
+                <p>—¡Esa es mi casa! —gritó Pipo—. ¡Ahí está mi nido!</p>
+                <p class="sound">¡Pío, pío, pío!</p>
+                <p>Los hermanitos de Pipo estaban muy contentos.</p>
+                <p>Mamá pájaro abrazó a Pipo.</p>
+                <p>—¡Gracias por traer a mi bebé! —dijo Mamá pájaro.</p>
+                <p>—De nada —dijo {NOMBRE}—. ¡Los amigos se ayudan!</p>
+                <p>Pipo les dio un abrazo.</p>
+                <p>—¿Van a venir a visitarme? —preguntó Pipo.</p>
+                <p>—¡Siempre! —dijeron {NOMBRE} y Chispita.</p>
+                <p>{NOMBRE} y Chispita volvieron a casa.</p>
+                <p>El cielo estaba de color naranja y rosa. Era muy lindo.</p>
+                <p>—Fue el mejor día —dijo {NOMBRE}.</p>
+                <p>—¡Sí! —dijo Chispita—. ¡Hicimos un nuevo amigo!</p>
+                <p>{NOMBRE} abrazó a Chispita. Chispita abrazó a {NOMBRE}.</p>
+                <p class="big-text">Porque los mejores amigos son para siempre. 💕</p>
+            `,
+            decisions: [],
+            progress: 6,
+            isFinal: true
+        }
+    };
+
+    // ========================================
+    // APP STATE
+    // ========================================
+    let state = {
+        nombre: "",
+        color: "",
+        currentChapter: "01",
+        history: [],
+        dragonName: "Chispita"
+    };
+
+    // ========================================
+    // DOM ELEMENTS
+    // ========================================
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const storyScreen = document.getElementById('story-screen');
+    const progressBar = document.getElementById('progress-bar');
+    const form = document.getElementById('personalization-form');
+    const colorOptions = document.querySelectorAll('.color-option');
+
+    // ========================================
+    // FUNCTIONS
+    // ========================================
+    function replaceVariables(text) {
+        return text
+            .replace(/\{NOMBRE\}/g, state.nombre)
+            .replace(/\{COLOR\}/g, state.color);
+    }
+
+    function updateProgress(chapterProgress) {
+        document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+            dot.classList.remove('active', 'completed');
+            if (index + 1 < chapterProgress) {
+                dot.classList.add('completed');
+            } else if (index + 1 === chapterProgress) {
+                dot.classList.add('active');
+            }
+        });
+    }
+
+    function renderChapter(chapterId) {
+        const chapter = chapters[chapterId];
+        if (!chapter) return;
+
+        state.currentChapter = chapterId;
+        if (!state.history.includes(chapterId)) {
+            state.history.push(chapterId);
+        }
+
+        // Update progress
+        updateProgress(chapter.progress);
+
+        // Image
+        const imgEl = document.getElementById('chapter-image');
+        imgEl.src = chapter.image;
+        imgEl.alt = chapter.title;
+
+        // Title
+        document.getElementById('chapter-title').textContent = chapter.title;
+
+        // Content
+        document.getElementById('chapter-content').innerHTML = replaceVariables(chapter.content);
+
+        // Decisions
+        const decisionsContainer = document.getElementById('chapter-decisions');
+        
+        if (chapter.decisions && chapter.decisions.length > 0) {
+            decisionsContainer.classList.remove('hidden');
+            decisionsContainer.innerHTML = `
+                <h3>⭐ ¿Qué hacemos?</h3>
+                ${chapter.decisions.map(d => `
+                    <button class="decision-btn" data-next="${d.next}">
+                        <span class="option-emoji">${d.emoji}</span>
+                        ${replaceVariables(d.text)}
+                    </button>
+                `).join('')}
+            `;
+        } else if (chapter.isFinal) {
+            decisionsContainer.classList.remove('hidden');
+            decisionsContainer.innerHTML = `
+                <div class="final-celebration">
+                    <div class="trophy">🏆</div>
+                    <h2>¡FIN!</h2>
+                    <p>¡Felicitaciones, ${state.nombre}!</p>
+                    <p>Ayudaste a un pajarito perdido.<br>
+                    Hiciste nuevos amigos.<br>
+                    Y volaste por el cielo con un dragón.</p>
+                    <p><strong>¡Sos un héroe!</strong></p>
+                    <button class="btn" onclick="restartGame()">🔄 ¡Jugar de nuevo!</button>
+                </div>
+            `;
+        } else {
+            decisionsContainer.classList.add('hidden');
+        }
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startStory() {
+        welcomeScreen.style.display = 'none';
+        storyScreen.style.display = 'block';
+        progressBar.classList.remove('hidden');
+        renderChapter(state.currentChapter);
+    }
+
+    function restartGame() {
+        state.currentChapter = "01";
+        state.history = [];
+        renderChapter("01");
+    }
+
+    // ========================================
+    // EVENT LISTENERS
+    // ========================================
+    
+    // Color selection
+    colorOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            colorOptions.forEach(o => o.classList.remove('selected'));
+            option.classList.add('selected');
+            document.getElementById('input-color').value = option.dataset.color;
+        });
+    });
+
+    // Form submit
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('input-nombre').value.trim();
+        const color = document.getElementById('input-color').value;
+        
+        if (!nombre) {
+            alert('¡Escribí tu nombre!');
+            return;
+        }
+        if (!color) {
+            alert('¡Elegí un color para tu dragón!');
+            return;
+        }
+        
+        state.nombre = nombre;
+        state.color = color;
+        state.currentChapter = "01";
+        state.history = [];
+        startStory();
+    });
+
+    // Decision buttons
+    document.getElementById('chapter-decisions').addEventListener('click', (e) => {
+        const btn = e.target.closest('.decision-btn');
+        if (btn && btn.dataset.next) {
+            renderChapter(btn.dataset.next);
+        }
+    });
+
+    // Restart button
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        if (confirm('¿Empezar de nuevo?')) {
+            location.reload();
+        }
+    });
+    </script>
+</body>
+</html>
